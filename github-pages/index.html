@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Normedia — видео-хостинг</title>
+    <meta
+      name="description"
+      content="Normedia — видео-хостинг с папками, каналами и стеклянными субтитрами. Смотрите ролики и обсуждайте их в комментариях."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238b5cf6'/%3E%3Cpath d='M27 21.5c0-2.2 2.4-3.6 4.4-2.5l15.4 10.1c1.8 1.2 1.8 3.8 0 5l-15.4 10.1c-2 1.1-4.4-.3-4.4-2.5z' fill='white'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="logo" href="#/">
+          <span class="logo-mark">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5.3c0-.8.9-1.3 1.6-.9l9.2 6.1c.6.4.6 1.3 0 1.7l-9.2 6.1c-.7.4-1.6-.1-1.6-.9z" />
+            </svg>
+          </span>
+          <span class="logo-text"><b>Normedia</b><small>видео-хостинг</small></span>
+        </a>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.6-3.6" />
+          </svg>
+          <input id="search" type="search" placeholder="Поиск видео, каналов и папок" autocomplete="off" />
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <img
+            src="https://images.pexels.com/photos/38445733/pexels-photo-38445733.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=900"
+            alt="Горный пейзаж Normedia"
+          />
+          <div class="hero-shade"></div>
+          <div class="hero-shade-2"></div>
+          <div class="hero-inner">
+            <div>
+              <span class="badge"><i class="dot"></i> Нормедиа · каталог видео</span>
+              <h1>Ваши истории.<br /><span class="grad">Ваши папки. Ваш звук.</span></h1>
+              <p class="lead">
+                Normedia — видео с папками и каналами. Смотрите ролики со стеклянными
+                субтитрами и обсуждайте их в комментариях.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" id="hero-play" href="#/">Смотреть видео</a>
+              </div>
+              <div class="stats" id="stats"></div>
+            </div>
+            <div id="hero-feature"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Структура каталога</p>
+            <h2>Папки с видео</h2>
+            <p class="muted">Каждый ролик лежит в своей папке — выберите тему и смотрите подряд.</p>
+          </div>
+        </div>
+        <div class="folders" id="folders"></div>
+      </section>
+
+      <section class="section" id="catalog">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" id="grid-eyebrow">Каталог</p>
+            <h2 id="grid-title">Рекомендуем прямо сейчас</h2>
+            <p class="muted" id="grid-meta"></p>
+          </div>
+          <div class="chips" id="sorts"></div>
+        </div>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Люди за кадрами</p>
+            <h2>Каналы Normedia</h2>
+          </div>
+        </div>
+        <div class="authors" id="authors"></div>
+      </section>
+
+      <section class="cta">
+        <div>
+          <span class="badge" style="border-color: rgba(139,92,246,.4); background: rgba(139,92,246,.12); color: #c4b5fd">CC · новые субтитры</span>
+          <h2 style="margin: 12px 0 0; font-size: 22px">Стеклянные субтитры</h2>
+          <p class="lead" style="margin-top: 8px">
+            Каждый ролик сопровождается субтитрами с эффектом стекла: матовое стекло,
+            мягкое свечение и анимация слов. Переключайте стиль, размер и положение
+            прямо в плеере или отключайте полностью — выбор сохранится.
+          </p>
+        </div>
+        <a class="btn btn-white" id="cta-play" href="#/">Смотреть со субтитрами</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <b>Normedia</b>
+          Видео-хостинг на GitHub Pages
+        </div>
+        <div>
+          <b>Папки</b>
+          <span id="footer-folders"></span>
+        </div>
+        <div>
+          <b>Технологии</b>
+          HTML · CSS · JavaScript · GitHub Pages
+        </div>
+      </div>
+    </footer>
+
+    <div class="overlay" id="overlay" hidden>
+      <div class="sheet" id="sheet"></div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
