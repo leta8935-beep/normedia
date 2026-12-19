@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #06060b;
+  --color-ink-900: #0a0a12;
+  --color-ink-850: #0e0e18;
+  --color-ink-800: #12121e;
+  --color-ink-700: #1a1a29;
+  --color-ink-600: #262638;
+  --color-line: #ffffff14;
+  --color-line-strong: #ffffff26;
+  --color-accent: #8b5cf6;
+  --color-accent-2: #22d3ee;
+  --color-muted: #9aa0b0;
+  --font-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ink-950);
+    color: #f4f4f6;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 42rem at 88% -12%, rgba(139, 92, 246, 0.16), transparent 62%),
+      radial-gradient(48rem 34rem at 2% 2%, rgba(34, 211, 238, 0.09), transparent 60%),
+      radial-gradient(46rem 32rem at 50% 112%, rgba(139, 92, 246, 0.08), transparent 65%);
+  }
+
+  ::selection {
+    background: rgba(139, 92, 246, 0.5);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a12;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #262638;
+    border-radius: 9999px;
+    border: 2px solid #0a0a12;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3b3b57;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .glass {
+    background-color: rgba(8, 8, 14, 0.82);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .card-glow {
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
+      0 24px 60px -32px rgba(0, 0, 0, 0.9);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Стеклянные субтитры поверх видео                                  */
+/* ------------------------------------------------------------------ */
+.subtitle-line {
+  animation: sub-line-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sub-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: sub-word-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Базовый стеклянный стиль */
+.sub-surface {
+  position: relative;
+  border-radius: 18px;
+  padding: 10px 22px;
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(30, 30, 46, 0.55), rgba(10, 10, 18, 0.55));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 42px rgba(139, 92, 246, 0.28);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  max-width: min(76ch, 88vw);
+  text-align: center;
+}
+
+.sub-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), transparent 45%, rgba(139, 92, 246, 0.35));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.sub-surface::after {
+  content: "NORMEDIA · CC";
+  position: absolute;
+  top: -7px;
+  left: 12px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(20, 20, 32, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Вариант «aurora» — неоновое стекло */
+.sub-aurora {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.45), rgba(34, 211, 238, 0.4));
+  border: 1px solid rgba(139, 92, 246, 0.55);
+  box-shadow:
+    0 12px 48px rgba(139, 92, 246, 0.35),
+    0 0 60px rgba(34, 211, 238, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  text-shadow: 0 1px 3px rgba(76, 29, 149, 0.6);
+}
+
+.sub-aurora::after {
+  content: "NORMEDIA · CC";
+  background: rgba(139, 92, 246, 0.35);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Вариант «cinema» — максимально сдержанный */
+.sub-cinema {
+  background: rgba(6, 6, 11, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 2px #000;
+}
+
+.sub-cinema::after {
+  content: "SUBTITLES";
+  color: rgba(255, 255, 255, 0.5);
+  background: rgba(6, 6, 11, 0.75);
+}
+
+.sub-size-sm .subtitle-text {
+  font-size: 13px;
+}
+.sub-size-md .subtitle-text {
+  font-size: 15.5px;
+}
+.sub-size-lg .subtitle-text {
+  font-size: 19px;
+}
+
+@media (min-width: 768px) {
+  .sub-size-sm .subtitle-text {
+    font-size: 14px;
+  }
+  .sub-size-md .subtitle-text {
+    font-size: 18px;
+  }
+  .sub-size-lg .subtitle-text {
+    font-size: 23px;
+  }
+}
+
+@keyframes sub-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sub-word-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease both;
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.delay-1 {
+  animation-delay: 80ms;
+}
+.delay-2 {
+  animation-delay: 160ms;
+}
+.delay-3 {
+  animation-delay: 240ms;
+}
